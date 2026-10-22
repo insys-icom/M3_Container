@@ -94,7 +94,7 @@ file /lib/libbz2.so.1.0               ${STAGING_DIR}/lib/libbz2.so.1.0          
 file /lib/liblzma.so.5                ${STAGING_DIR}/lib/liblzma.so.5                0644 0 0
 file /lib/libpcre2-8.so.0             ${STAGING_DIR}/lib/libpcre2-8.so.0             0755 0 0
 file /lib/libsqlite3.so.0             ${STAGING_DIR}/lib/libsqlite3.so.0             0644 0 0
-slink /lib/libsqlite3.so              /lib/libsqlite3.so.0                           0777 0 0
+slink /lib/libsqlite3.so              /lib/libsqlite3.so.0                           0755 0 0
 file /lib/libuuid.so.1                ${STAGING_DIR}/lib/libuuid.so.1                0755 0 0
 file /lib/libffi.so.8                 ${STAGING_DIR}/lib/libffi.so.8                 0755 0 0
 file /lib/libssl.so.3                 ${STAGING_DIR}/lib/libssl.so                   0644 0 0
@@ -139,9 +139,9 @@ include snippets/python_${ARCH}.txt
 #############################
 # additional Python modules #
 #############################
-dir /usr/local/lib/python3.14/site-packages 755 0 0
+dir /usr/local/lib/python3.15/site-packages 755 0 0
 
 # execute in rootfs_staging/$ARCH:
-# ../../scripts/gen_initramfs_list.sh -u $(id -u) -g $(id -g) -d ./ | grep -v '/site-packages/test' | grep -v '/site-packages/doc' | grep -v '/site-packages/examples' | grep '/usr/local/lib/python3.14/site-packages/*/' | sed 's| ./usr/local/lib/python3.14/site-packages/| ${STAGING_DIR}/usr/local/lib/python3.14/site-packages/|' | sort > ../../scripts/rootfs_lists/snippets/python_modules.txt
+# ../../scripts/gen_initramfs_list.sh -u $(id -u) -g $(id -g) -d ./ | grep -v '/site-packages/test' | grep -v '/site-packages/doc' | grep -v '/site-packages/examples' | grep '/usr/local/lib/python3.15/site-packages/*/' | sed 's| ./usr/local/lib/python3.15/site-packages/| ${STAGING_DIR}/usr/local/lib/python3.15/site-packages/|' | sort > ../../scripts/rootfs_lists/snippets/python_modules.txt
 
 include snippets/python_modules.txt

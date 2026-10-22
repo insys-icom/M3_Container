@@ -1,24 +1,24 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="libpcap-1.10.6"
+PKG_DIR="expat-2.9.0"
 
 # name of the archive in dl directory
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.xz"
 
 # download link for the sources to be stored in dl directory
-PKG_DOWNLOAD="https://www.tcpdump.org/release/${PKG_ARCHIVE_FILE}"
+PKG_DOWNLOAD="https://github.com/libexpat/libexpat/releases/download/R_2_9_0/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory
-PKG_CHECKSUM="ec97d1206bdd19cb6bdd043eaa9f0037aa732262ec68e070fd7c7b5f834d5dfc"
+PKG_CHECKSUM="1e6371862cc31999b368c3b89b49994f0677e1bab5f1b2b85ae3741f5d803051"
 
 
 
 SCRIPTSDIR=$(dirname $0)
 HELPERSDIR="${SCRIPTSDIR}/helpers"
 TOPDIR=$(realpath ${SCRIPTSDIR}/../..)
-. ${TOPDIR}/scripts/common_settings.sh
-. ${HELPERSDIR}/functions.sh
+. "${TOPDIR}"/scripts/common_settings.sh
+. "${HELPERSDIR}"/functions.sh
 PKG_ARCHIVE="${DOWNLOADS_DIR}/${PKG_ARCHIVE_FILE}"
 PKG_SRC_DIR="${SOURCES_DIR}/${PKG_DIR}"
 PKG_BUILD_DIR="${BUILD_DIR}/${PKG_DIR}"
@@ -28,20 +28,14 @@ configure()
 {
     cd "${PKG_BUILD_DIR}"
     ./configure \
-        CFLAGS="${M3_CFLAGS}" \
-        CFLAGS="${M3_LDFLAGS}" \
+        CFLAGS="${M3_CFLAGS} -I${STAGING_INCLUDE}" \
+        LDFLAGS="${M3_LDFLAGS} -L${STAGING_LIB}" \
+        PKG_CONFIG=pkg-config \
+        LIBFFI_LIBS="-lffi" \
         --target=${M3_TARGET} \
-        --host=${M3_TARGET} \
-        --with-pcap=linux \
-        --without-libnl \
-        --enable-ipv6 \
-        --disable-netmap \
-        --disable-rdma \
-        --disable-bluetooth \
-        --disable-dbus \
-        --disable-usb \
-        --with-pcap=linux \
+        --host=${M3_TARGET}  \
         --prefix="" \
+        --enable-shared \
         || exit_failure "failed to configure ${PKG_DIR}"
 }
 
@@ -49,8 +43,8 @@ compile()
 {
     copy_overlay
     cd "${PKG_BUILD_DIR}"
-    make ${M3_MAKEFLAGS} || exit_failure "failed to build ${PKG_DIR}"
-    make DESTDIR="${PKG_INSTALL_DIR}" install
+    make ${M3_MAKEFLAGS} V=1 || exit_failure "failed to build ${PKG_DIR}"
+    make DESTDIR="${PKG_INSTALL_DIR}" install || exit_failure "failed to install ${PKG_DIR} to ${PKG_INSTALL_DIR}"
 }
 
 install_staging()

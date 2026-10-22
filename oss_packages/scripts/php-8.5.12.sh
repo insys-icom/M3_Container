@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="php-8.5.10"
+PKG_DIR="php-8.5.1"
 
 # name of the archive in dl directory
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.xz"
@@ -10,7 +10,7 @@ PKG_ARCHIVE_FILE="${PKG_DIR}.tar.xz"
 PKG_DOWNLOAD="https://www.php.net/distributions/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory
-PKG_CHECKSUM="6a8bebaa4d5a979a38db29a9373e9851f60c6b11f72172c585947e78f3081957"
+PKG_CHECKSUM="3f5bf99ce81201f526d25e288eddb2cfa111d068950d1e9a869530054ff98815"
 
 
 

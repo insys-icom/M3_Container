@@ -7,20 +7,20 @@ ROOTFS_LIST="rootfs_list_default.txt"
 PACKAGES_1=(
     "libxcrypt-4.5.2.sh"
     "mcip.sh"
-    "cacert-2026-08-13.sh"
+    "cacert-2026-10-20.sh"
     "zlib-1.3.2.sh"
-    "tzdb-2026c.sh"
+    "tzdb-2026e.sh"
 )
 PACKAGES_2=(
     "lz4-1.10.0.sh"
-    "pcre2-10.48.sh"
-    "openssl-3.6.4.sh"
+    "pcre2-10.49.sh"
+    "openssl-3.6.5.sh"
     "mcip-tool-v4.sh"
 )
 PACKAGES_3=(
     "busybox-1.38.0.sh"
     "dropbear-2026.94.sh"
-    "metalog-20260811.sh"
+    "metalog-20260902.sh"
     "dnsmasq-2.93.sh"
     "lua-5.5.1.sh"
 )

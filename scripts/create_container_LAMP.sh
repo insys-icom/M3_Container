@@ -7,35 +7,35 @@ ROOTFS_LIST="rootfs_list_LAMP.txt"
 PACKAGES_1=(
     "libxcrypt-4.5.2.sh"
     "mcip.sh"
-    "cacert-2026-08-13.sh"
+    "cacert-2026-10-20.sh"
     "zlib-1.3.2.sh"
-    "tzdb-2026c.sh"
+    "tzdb-2026e.sh"
 )
 PACKAGES_2=(
-    "pcre2-10.48.sh"
-    "openssl-3.6.4.sh"
+    "pcre2-10.49.sh"
+    "openssl-3.6.5.sh"
     "apr-1.7.6.sh"
     "libuuid-1.0.3.sh"
     "nghttp2-1.70.0.sh"
     "jansson-2.15.1.sh"
-    "expat-2.8.4.sh"
+    "expat-2.9.0.sh"
     "libxml2-v2.9.14.sh"
     "mcip-tool-v4.sh"
 )
 PACKAGES_3=(
     "busybox-1.38.0.sh"
     "dropbear-2026.94.sh"
-    "metalog-20260811.sh"
+    "metalog-20260902.sh"
     "apr-util-1.6.5.sh"
-    "sqlite-src-3530400.sh"
+    "sqlite-src-3540100.sh"
     "ncurses-6.6.sh"
 )
 PACKAGES_4=(
-    "nano-9.2.sh"
-    "httpd-2.4.68.sh"
+    "nano-9.3.sh"
+    "httpd-2.4.69.sh"
 )
 PACKAGES_5=(
-    "php-8.5.10.sh"
+    "php-8.5.12.sh"
 )
 
 PACKAGES=(

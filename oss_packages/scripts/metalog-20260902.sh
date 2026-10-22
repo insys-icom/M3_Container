@@ -1,16 +1,16 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="expat-2.8.4"
+PKG_DIR="metalog-20260902"
 
-# name of the archive in dl directory
-PKG_ARCHIVE_FILE="${PKG_DIR}.tar.xz"
+# name of the archive in dl directory (use "none" if empty)
+PKG_ARCHIVE_FILE="${PKG_DIR}.tar.gz"
 
-# download link for the sources to be stored in dl directory
-PKG_DOWNLOAD="https://github.com/libexpat/libexpat/releases/download/R_2_8_4/${PKG_ARCHIVE_FILE}"
+# download link for the sources to be stored in dl directory (use "none" if empty)
+PKG_DOWNLOAD="https://github.com/hvisage/metalog/archive/refs/tags/${PKG_ARCHIVE_FILE#*-}"
 
-# md5 checksum of archive in dl directory
-PKG_CHECKSUM="656ae1cc8da3b4ea513bb4e254f33e6243938084c0ec6239da873376b09985a7"
+# md5 checksum of archive in dl directory (use "none" if empty)
+PKG_CHECKSUM="aa8fd12c9bdcd42772876ea544f53c0067306f68a164c24d588761a5a8df7273"
 
 
 
@@ -27,15 +27,19 @@ PKG_INSTALL_DIR="${PKG_BUILD_DIR}/install"
 configure()
 {
     cd "${PKG_BUILD_DIR}"
+    ./autogen.sh
     ./configure \
-        CFLAGS="${M3_CFLAGS} -I${STAGING_INCLUDE}" \
-        LDFLAGS="${M3_LDFLAGS} -L${STAGING_LIB}" \
-        PKG_CONFIG=pkg-config \
-        LIBFFI_LIBS="-lffi" \
-        --target=${M3_TARGET} \
-        --host=${M3_TARGET}  \
+        CFLAGS="${M3_CFLAGS}" \
+        LDFLAGS="${M3_LDFLAGS}" \
+        PCRE2_CFLAGS="-I${STAGING_INCLUDE}" \
+        PCRE2_LIBS="-L${STAGING_LIB} -lpcre2-8" \
+        ZLIB_CFLAGS="-I${STAGING_INCLUDE}" \
+        ZLIB_LIBS="-L${STAGING_LIB} -lz" \
+        --target="${M3_TARGET}" \
+        --host="${M3_TARGET}" \
         --prefix="" \
-        --enable-shared \
+        --with-compress \
+        --with-unicode \
         || exit_failure "failed to configure ${PKG_DIR}"
 }
 
@@ -43,7 +47,7 @@ compile()
 {
     copy_overlay
     cd "${PKG_BUILD_DIR}"
-    make ${M3_MAKEFLAGS} V=1 || exit_failure "failed to build ${PKG_DIR}"
+    make "${M3_MAKEFLAGS}" || exit_failure "failed to build ${PKG_DIR}"
     make DESTDIR="${PKG_INSTALL_DIR}" install || exit_failure "failed to install ${PKG_DIR} to ${PKG_INSTALL_DIR}"
 }
 
