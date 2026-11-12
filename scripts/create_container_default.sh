@@ -7,9 +7,9 @@ ROOTFS_LIST="rootfs_list_default.txt"
 PACKAGES_1=(
     "libxcrypt-4.5.2.sh"
     "mcip.sh"
-    "cacert-2026-10-20.sh"
-    "zlib-1.3.2.sh"
-    "tzdb-2026e.sh"
+    "cacert-2026-11-05.sh"
+    "zlib-1.4.sh"
+    "tzdb-2026f.sh"
 )
 PACKAGES_2=(
     "lz4-1.10.0.sh"

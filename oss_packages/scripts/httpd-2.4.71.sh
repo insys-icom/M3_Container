@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="httpd-2.4.69"
+PKG_DIR="httpd-2.4.71"
 
 # name of the archive in dl directory (use "none" if empty)
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.gz"
@@ -10,7 +10,7 @@ PKG_ARCHIVE_FILE="${PKG_DIR}.tar.gz"
 PKG_DOWNLOAD="https://dlcdn.apache.org/httpd/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory (use "none" if empty)
-PKG_CHECKSUM="c551b9861e26f146f57e1b1765e69c89a60b3db0ec252ccab0d36283487016bb"
+PKG_CHECKSUM="6b0433674ded858d2ac01e95345935ce127d5d287471762f0a7f10f4969cbfe8"
 
 
 

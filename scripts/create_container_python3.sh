@@ -7,9 +7,9 @@ ROOTFS_LIST="rootfs_list_python3.txt"
 PACKAGES_1=(
     "libxcrypt-4.5.2.sh"
     "mcip.sh"
-    "cacert-2026-10-20.sh"
-    "zlib-1.3.2.sh"
-    "tzdb-2026e.sh"
+    "cacert-2026-11-05.sh"
+    "zlib-1.4.sh"
+    "tzdb-2026f.sh"
 )
 PACKAGES_2=(
     "lz4-1.10.0.sh"
@@ -24,9 +24,9 @@ PACKAGES_2=(
     "idna-3.20.sh"
     "requests-2.34.2.sh"
     "urllib3-2.8.0.sh"
-    "paho.mqtt.eclipse-2.1.0.sh"
+    "paho.mqtt.eclipse-2.2.0.sh"
     "pyserial-3.5.sh"
-    "pymodbus-3.16.1.sh"
+    "pymodbus-3.16.2.sh"
     "mcip-tool-v4.sh"
 )
 PACKAGES_3=(

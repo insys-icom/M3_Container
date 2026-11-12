@@ -1,17 +1,16 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="dhcpcd-6.11.5"
+PKG_DIR="zlib-1.4"
 
 # name of the archive in dl directory
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.gz"
 
 # download link for the sources to be stored in dl directory
-# http://roy.marples.name/downloads/dhcpcd/dhcpcd-6.11.5.tar.xz
-PKG_DOWNLOAD="https://m3-container.net/M3_Container/oss_packages/dhcpcd-6.11.5.tar.xz"
+PKG_DOWNLOAD="https://www.zlib.net/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory
-PKG_CHECKSUM="2465624b62c1154f0e89dc69c42c849b"
+PKG_CHECKSUM="02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
 
 
 
@@ -28,24 +27,24 @@ PKG_INSTALL_DIR="${PKG_BUILD_DIR}/install"
 configure()
 {
     cd "${PKG_BUILD_DIR}"
-    export CFLAGS="${M3_CFLAGS} -L${STAGING_LIB} -I${STAGING_INCLUDE}"
-    export LDFLAGS="${M3_LDFLAGS} -L${STAGING_LIB}"
-    ./configure --target=${M3_TARGET} --host=${M3_TARGET} --prefix=""
+    export CFLAGS="${M3_CFLAGS}"
+    export LDFLAGS="${M3_LDFLAGS}"
+    export CHOST="${M3_TARGET}"
+    ./configure --prefix=""
 }
 
 compile()
 {
     copy_overlay
     cd "${PKG_BUILD_DIR}"
-    make ${M3_MAKEFLAGS} || exit_failure "failed to build ${PKG_DIR}"
-    make DESTDIR="${PKG_INSTALL_DIR}" install
+    make ${M3_MAKEFLAGS} V=1 || exit_failure "failed to build ${PKG_DIR}"
+    make prefix="${PKG_INSTALL_DIR}" install
 }
 
 install_staging()
 {
     cd "${PKG_BUILD_DIR}"
-    chmod 755 install/sbin/dhcpcd
-    make -i DESTDIR="${STAGING_DIR}" install || exit_failure "failed to install ${PKG_DIR}"
+    make prefix="${STAGING_DIR}" install || exit_failure "failed to install ${PKG_DIR}"
 }
 
 . ${HELPERSDIR}/call_functions.sh
