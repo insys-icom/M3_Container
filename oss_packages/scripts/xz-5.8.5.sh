@@ -1,16 +1,16 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="libpcap-1.11.0"
+PKG_DIR="xz-5.8.5"
 
 # name of the archive in dl directory
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.xz"
 
 # download link for the sources to be stored in dl directory
-PKG_DOWNLOAD="https://www.tcpdump.org/release/${PKG_ARCHIVE_FILE}"
+PKG_DOWNLOAD="https://github.com/tukaani-project/xz/releases/download/v${PKG_DIR#*-}/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory
-PKG_CHECKSUM="9237f5bae9dcf3a91823d9963ec43b7c0e2e3374ef2ad57d92c8cd39530f4723"
+PKG_CHECKSUM="753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2"
 
 
 
@@ -27,20 +27,20 @@ PKG_INSTALL_DIR="${PKG_BUILD_DIR}/install"
 configure()
 {
     cd "${PKG_BUILD_DIR}"
-    ./configure \
-        CFLAGS="${M3_CFLAGS}" \
-        CFLAGS="${M3_LDFLAGS}" \
+    CFLAGS="${M3_CFLAGS} -O2 -ftree-vectorize" \
+    LDFLAGS="${M3_LDFLAGS} -O2 -ftree-vectorize" \
+        ./configure \
         --target=${M3_TARGET} \
         --host=${M3_TARGET} \
-        --with-pcap=linux \
-        --without-libnl \
-        --enable-ipv6 \
-        --disable-netmap \
-        --disable-rdma \
-        --disable-bluetooth \
-        --disable-dbus \
-        --disable-usb \
-        --with-pcap=linux \
+        --disable-nls \
+        --enable-static \
+        --disable-lzmainfo \
+        --disable-lzmadec \
+        --disable-xzdec \
+        --enable-shared \
+        --disable-doc \
+        --disable-scripts \
+        --enable-small \
         --prefix="" \
         || exit_failure "failed to configure ${PKG_DIR}"
 }
@@ -50,7 +50,7 @@ compile()
     copy_overlay
     cd "${PKG_BUILD_DIR}"
     make ${M3_MAKEFLAGS} || exit_failure "failed to build ${PKG_DIR}"
-    make DESTDIR="${PKG_INSTALL_DIR}" install
+    make DESTDIR="${PKG_INSTALL_DIR}" install || exit_failure "failed to install ${PKG_DIR} to ${PKG_INSTALL_DIR}"
 }
 
 install_staging()

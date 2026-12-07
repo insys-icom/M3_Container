@@ -7,14 +7,14 @@ ROOTFS_LIST="rootfs_list_nodejs.txt"
 PACKAGES_1=(
     "libxcrypt-4.5.2.sh"
     "mcip.sh"
-    "cacert-2026-11-05.sh"
+    "cacert-2026-12-03.sh"
     "zlib-1.4.sh"
     "tzdb-2026f.sh"
 )
 PACKAGES_2=(
     "lz4-1.10.0.sh"
     "pcre2-10.49.sh"
-    "openssl-3.6.5.sh"
+    "openssl-3.5.10.sh"
     "c-ares-1.34.9.sh"
     "nghttp2-1.71.0.sh"
     "mcip-tool-v4.sh"
