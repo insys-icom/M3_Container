@@ -1,16 +1,16 @@
 #!/bin/sh
 
 # name of directory after extracting the archive in working directory
-PKG_DIR="iperf-3.22"
+PKG_DIR="libffi-3.8.3"
 
 # name of the archive in dl directory
 PKG_ARCHIVE_FILE="${PKG_DIR}.tar.gz"
 
 # download link for the sources to be stored in dl directory
-PKG_DOWNLOAD="https://github.com/esnet/iperf/releases/download/${PKG_DIR#*-}/${PKG_ARCHIVE_FILE}"
+PKG_DOWNLOAD="https://github.com/libffi/libffi/releases/download/v${PKG_DIR#*-}/${PKG_ARCHIVE_FILE}"
 
 # md5 checksum of archive in dl directory
-PKG_CHECKSUM="1c0d0fb02c52626111d6e132db80edfbf27bbaff8bd9245df2a371dcb0b35a92"
+PKG_CHECKSUM="ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
 
 
 
@@ -27,15 +27,12 @@ PKG_INSTALL_DIR="${PKG_BUILD_DIR}/install"
 configure()
 {
     cd "${PKG_BUILD_DIR}"
-    CFLAGS="${M3_CFLAGS} -static-libstdc++ -L${STAGING_LIB} -I${STAGING_INCLUDE}"
-    LDFLAGS="${M3_LDFLAGS} -static-libstdc++ -L${STAGING_LIB}"
     ./configure \
-        CFLAGS="${M3_CFLAGS} -static-libstdc++ -L${STAGING_LIB} -I${STAGING_INCLUDE}" \
-        LDFLAGS="${M3_LDFLAGS} -static-libstdc++ -L${STAGING_LIB}" \
-        --target=${M3_TARGET} \
-        --host=${M3_TARGET} \
+        CFLAGS="${M3_CFLAGS} -I${STAGING_INCLUDE}" \
+        LDFLAGS="${M3_LDFLAGS} -L${STAGING_LIB}" \
+        --target="${M3_TARGET}" \
+        --host="${M3_TARGET}" \
         --prefix="" \
-        --with-openssl="${STAGING_DIR}" \
         || exit_failure "failed to configure ${PKG_DIR}"
 }
 
@@ -43,13 +40,24 @@ compile()
 {
     copy_overlay
     cd "${PKG_BUILD_DIR}"
-    make -k "${M3_MAKEFLAGS}" || exit_failure "failed to install ${PKG_DIR} to ${PKG_INSTALL_DIR}"
+    make "${M3_MAKEFLAGS}" || exit_failure "failed to build ${PKG_DIR}"
+    make DESTDIR="${PKG_INSTALL_DIR}" install
 }
 
 install_staging()
 {
-    cd "${PKG_BUILD_DIR}"
-    make -i DESTDIR="${STAGING_DIR}" install || exit_failure "failed to install ${PKG_DIR}"
+    cd "${PKG_BUILD_DIR}/install"
+    cp -r ./lib/libffi.so* "${STAGING_LIB}"
+    cp -r ./lib64/libffi.so* "${STAGING_LIB}"
+    cp -r ./include/* "${STAGING_INCLUDE}"
+}
+
+uninstall_staging()
+{
+    cd "${PKG_BUILD_DIR}/install"
+    rm "${STAGING_LIB}"/libffi*
+    rm "${STAGING_INCLUDE}"/ffi.h
+    rm "${STAGING_INCLUDE}"/ffitarget.h
 }
 
 . ${HELPERSDIR}/call_functions.sh

@@ -140,7 +140,7 @@ file /lib/libnghttp2.so.14            ${STAGING_DIR}/lib/libnghttp2.so.14       
 file /lib/libssh2.so.1                ${STAGING_DIR}/lib/libssh2.so.1                0755 0 0
 file /lib/libcap-ng.so.0              ${STAGING_DIR}/lib/libcap-ng.so.0              0755 0 0
 file /lib/libcjson.so.1               ${STAGING_DIR}/lib/libcjson.so.1               0755 0 0
-file /lib/libwebsockets.so.19         ${STAGING_DIR}/lib/libwebsockets.so.19         0755 0 0
+file /lib/libwebsockets.so.23         ${STAGING_DIR}/lib/libwebsockets.so.23         0755 0 0
 file /lib/libmosquitto.so.1           ${STAGING_DIR}/usr/local/lib/libmosquitto.so   0755 0 0
 file /lib/libmosquittopp.so.1         ${STAGING_DIR}/usr/local/lib/libmosquittopp.so 0755 0 0
 file /lib/libssl.so.3                 ${STAGING_DIR}/lib/libssl.so                   0644 0 0
