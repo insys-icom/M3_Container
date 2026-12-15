@@ -81,3 +81,41 @@ Create a little web site like this:
 This site should now be accessible with a web browser: [http://192.168.1.3](http://192.168.1.3)
 
 The [website](https://wiki.alpinelinux.org/wiki/Main_Page) of Alpine Linux offers a lot of additional useful documentation like [Tutorials](https://wiki.alpinelinux.org/wiki/Tutorials_and_Howtos) or [FAQs](https://wiki.alpinelinux.org/wiki/Alpine_Linux:FAQ)
+
+## Build your own Alpine container
+The script <b>scripts/create_container_alpine.sh</b> builds an Alpine Linux container image that can be imported like the one above. It downloads the official Alpine mini root file system, installs the packages, prepares OpenRC for the M3 and packs everything. It needs <b>bash, curl, tar, xz and openssl</b>, but neither root rights nor the SDK. It can be started from any directory.
+
+<pre>
+joe@pc ~  $ <b>scripts/create_container_alpine.sh -a armv7 -n myapp</b>
+</pre>
+
+The result is the file <b>myapp.tar</b> in the current directory. The login is <b>root</b> with the password <b>root</b>, which should be changed immediately.
+
+| Option | Description |
+|---|---|
+| <b>-a</b> | architecture: <b>armv7</b> (default) or <b>aarch64</b> |
+| <b>-n</b> | name of the container, the result is stored as \<name>.tar (default: Alpine) |
+| <b>-d</b> | directory for the result (default: current directory) |
+| <b>-p</b> | additional Alpine packages to install, can be given several times |
+| <b>-s</b> | additional OpenRC services that are started automatically, can be given several times |
+| <b>-o</b> | directory that is copied 1:1 on top of the root file system |
+| <b>-f</b> | allow the overlay to overwrite files of the Alpine root file system |
+| <b>-m</b> | description of the container |
+| <b>-v</b> | Alpine branch (default: v3.20) |
+
+The container always contains OpenRC and the SSH server dropbear. Network and DNS are set up by the configuration of the M3 device.
+
+### Add an application
+The directory given with <b>-o</b> is copied into the root file system of the container, for instance an application below <b>root/app/</b> and a symbolic link for the supervisor <b>svscan</b> in <b>service/</b>:
+<pre>
+overlay/root/app/part/run
+overlay/service/app-part -> /root/app/part/run
+</pre>
+
+<pre>
+joe@pc ~  $ <b>scripts/create_container_alpine.sh -n myapp -o overlay -p daemontools-encore -s svscan</b>
+</pre>
+
+The script stops, if the overlay would overwrite a file of the Alpine root file system, and lists the files. Use <b>-f</b>, if this is intended. A directory of the overlay that would replace a symbolic link or a file of the root file system (e.g. <b>/var/run</b>) is always refused.
+
+Downloaded files are cached in <b>/tmp/m3-alpine-cache-\<user id></b>, the directory can be changed with the environment variable <b>M3_ALPINE_CACHE</b>.
